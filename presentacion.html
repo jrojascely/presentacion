@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Presentación ShockGuard</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #111827, #000000);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      max-width: 900px;
+      width: 90%;
+    }
+
+    .slide {
+      background: white;
+      border-radius: 24px;
+      padding: 60px;
+      min-height: 420px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      animation: fadeIn 0.4s ease;
+    }
+
+    h1 {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    p, li {
+      font-size: 20px;
+      color: #444;
+      line-height: 1.6;
+    }
+
+    ul {
+      margin-left: 20px;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+      color: white;
+    }
+
+    button {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .prev { background: #374151; color: white; }
+    .next { background: #2563eb; color: white; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div id="slide" class="slide"></div>
+
+    <div class="controls">
+      <button class="prev" onclick="prevSlide()">Anterior</button>
+      <span id="counter"></span>
+      <button class="next" onclick="nextSlide()">Siguiente</button>
+    </div>
+  </div>
+
+  <script>
+    const slides = [
+      {
+        title: "SHOCKGUARD",
+        subtitle: "MVP — Botón Antirrobo para Motocicletas",
+        content: "Sistema de seguridad inteligente diseñado para prevenir el robo de motocicletas mediante un botón de bloqueo inmediato y control del vehículo."
+      },
+      {
+        title: "Problema",
+        content: "El robo de motocicletas ha aumentado significativamente. Los sistemas actuales son costosos o poco efectivos, dejando a los usuarios vulnerables."
+      },
+      {
+        title: "Solución",
+        content: "ShockGuard permite bloquear la motocicleta instantáneamente mediante un botón antirrobo, aumentando la seguridad y reduciendo riesgos."
+      },
+      {
+        title: "Características Principales",
+        bullets: [
+          "Bloqueo inmediato del vehículo",
+          "Fácil instalación",
+          "Sistema accesible y económico",
+          "Alta confiabilidad"
+        ]
+      },
+      {
+        title: "Propuesta de Valor",
+        content: "Brindar seguridad accesible para motociclistas mediante tecnología simple, eficiente y confiable."
+      },
+      {
+        title: "Impacto",
+        bullets: [
+          "Reducción del robo de motocicletas",
+          "Mayor tranquilidad para usuarios",
+          "Tecnología de seguridad accesible"
+        ]
+      },
+      {
+        title: "Gracias",
+        subtitle: "¿Preguntas?"
+      }
+    ];
+
+    let index = 0;
+
+    function renderSlide() {
+      const slide = slides[index];
+      let html = `<h1>${slide.title}</h1>`;
+
+      if (slide.subtitle) html += `<h2>${slide.subtitle}</h2>`;
+      if (slide.content) html += `<p>${slide.content}</p>`;
+
+      if (slide.bullets) {
+        html += "<ul>" + slide.bullets.map(b => `<li>${b}</li>`).join("") + "</ul>";
+      }
+
+      document.getElementById("slide").innerHTML = html;
+      document.getElementById("counter").innerText = `${index + 1} / ${slides.length}`;
+    }
+
+    function nextSlide() {
+      index = (index + 1) % slides.length;
+      renderSlide();
+    }
+
+    function prevSlide() {
+      index = (index - 1 + slides.length) % slides.length;
+      renderSlide();
+    }
+
+    renderSlide();
+  </script>
+</body>
+</html>
